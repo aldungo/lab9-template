@@ -1,6 +1,6 @@
 # Programming Fundamentals I - Fall 2025
 
-## Lab Assignment #8: Processor Speed Analysis
+## Lab Assignment #9: Die Rolls Monte Carlo Simulation
 
 *Due at 11:59 pm the night before the next lab session*
 
@@ -8,83 +8,61 @@
 
 ## Purpose
 
-A computer manufacturer is testing processor speeds using benchmark tests. Part of these tests involves calculating the geometric mean of a set of data points. A geometric mean requires multiplying the numbers together and getting the nth root of those numbers, where n is the amount of numbers. You will write a program that allows the user to enter any amount of data points and calculate the geometric mean of that entire data set. This lab focuses on the following concepts:
+A Monte Carlo simulation refers to the process of repeatedly performing an action and saving the outcomes or results of that action. This is frequently used to prove mathematical models or the probability of random events. A Monte Carlo simulation of die rolls will be prepared to observe the probability of getting a specific result. This lab focuses on the following concepts:
 
-• Controlling a loop using a sentinel value
-
-• Displaying formatted outputs using printf
+• Using a for loop to execute statements repeatedly
 
 ---
 
 ## In-Class Lesson
 
-To better understand the flow of this kind of program, consider a similar case: calculating the average of a set of grades. Write a program that will accept any amount of grades and prints the average as output. You will need to keep track of two pieces of information: the sum of the grades and the amount of grades. Use -1 as a sentinel value to finish inputting grades. 
-
-**Practice Exercise:** Write a simple program that:
-1. Prompts the user to enter grades (or -1 to end)
-2. Uses a while loop to accumulate the sum and count
-3. Calculates and prints the average when the user enters -1
-
-The following is an example of the program flow:
+Consider the following case: two coins are flipped and one of the results is determined to be heads. What is the probability that the other coin is also heads? Write a program that will generate two random numbers that will be used as the results of the coin flips. A 0 will represent tails and a 1 will represent heads. Use these results to determine the probability that both coin flips are heads if at least one is heads. Include other variables to keep track of how many trials result in at least one heads, how many result in both heads, and how many result in exactly one heads. Simulate this process 10,000 times, and then print the results.
 
 ```
-Please enter a grade (-1 to end): 100
-Please enter a grade (-1 to end): 64
-Please enter a grade (-1 to end): 87
-Please enter a grade (-1 to end): -1
-The average for the course is 83.67.
+There were # trials with at least one result being heads.
+There were # trials with both results being heads.
+There were # trials with only one result being heads.
+If at least one coin flip is heads, the probability that both are heads is ##.####%
+If at least one coin flip is heads, the probability that only one is heads is ##.####%
 ```
-
-This simpler averaging program prepares you for the main lab assignment where you'll calculate the geometric mean of processor speeds.
+*The above is an example program flow. Keep in mind that the coin tosses are random, so the outputs will be slightly different each time you run the program.*
 
 ---
 
 ## Task
 
-Create a project called `Processors_FirstName_LastName` or `Lab8_FirstName_LastName`. Remember to include comments summarizing the program.
+Create a project called `DieRolls_FirstName_LastName` or `Lab9_FirstName_LastName`. Remember to include comments summarizing the program.
 
 ### Requirements
 
-1. **Declare a Scanner** that accepts input from the keyboard.
+1. **Declare the following six variables** in your program:
 
-2. **Declare the following four variables** in your program:
+   • Six variables of type `int` that will hold the counts for each result of the die rolls: rolling a one, rolling a two, etc.
 
-   • A variable of type `int` that will hold the next processor speed to be included in the set
+2. **Write a for loop** that will handle 10,000 rolls. On each iteration:
+
+   • Generate a random number from 1 to 6. This will represent the behavior of rolling a die.
    
-   • A variable of type `int` that will hold the amount of processor speeds (data points)
-   
-   • A variable of type `int` that will hold the product of all processor speeds
-   
-   • A variable of type `double` that will hold the final geometric mean of the data set
+   • Depending on the random number generated, increment the corresponding count. For example, if a 1 is randomly generated, increment the count corresponding to ones.
 
-   **Initialize the variables for the amount and product to appropriate values** given the purpose of this program.
-
-3. **Prompt the user** to enter a processor speed or -1 to end. Use the appropriate method of the Scanner class to assign the user's input to the int variable for the next processor speed.
-
-4. **Write a while loop** that will check if the user's input is not -1. While the input is not -1, do the following:
-
-   • Multiply the product by the next processor speed and assign this result back to the product.
-   
-   • Increment the amount of processor speeds.
-   
-   • Prompt the user again to enter a processor speed or -1 to end. Use the appropriate method of the Scanner class to assign the user's input to the int variable for the next processor speed.
-
-5. **After the user has finished entering processor speeds**, calculate the geometric mean using `Math.pow` to get the nth root. Be careful about performing integer division.
-
-6. **Display the geometric mean** to the console formatted to two decimal places.
+3. **After performing 10,000 rolls**, display the counts and the percentage of counts out of the total rolls to the console. Using `printf()`, format the percentages to two decimal places, and be careful about performing integer division.
 
 ---
 
-## Implementation Notes
+## Example Output
 
-- Initialize the product variable to 1 (since multiplying by 0 would result in 0)
-- Initialize the amount variable to 0 (since you start with no data points)
-- The geometric mean formula is: (product)^(1/n) where n is the amount of numbers
-- Use the appropriate mathematical expression to calculate the nth root, also known as "to the power of 1/n"
-- Use `printf` to display the result with two decimal places
-- Make sure to convert at least one value to double to avoid integer division
+Keep in mind that the die rolls are random, so the outputs will be slightly different each time you run the program:
 
----
+```
+Die Roll Results (10,000 rolls):
+
+The total amount of ones rolled is 1634. The probability of rolling a one is 16.34%.
+The total amount of twos rolled is 1667. The probability of rolling a one is 16.67%.
+The total amount of threes rolled is 1775. The probability of rolling a one is 17.75%.
+The total amount of fours rolled is 1651. The probability of rolling a one is 16.51%.
+The total amount of fives rolled is 1648. The probability of rolling a one is 16.48%.
+The total amount of sixes rolled is 1625. The probability of rolling a one is 16.25%.
+```
 
 ## Running Your Program
 
@@ -92,44 +70,18 @@ Create a project called `Processors_FirstName_LastName` or `Lab8_FirstName_LastN
 1. Open the terminal in your codespace (Terminal → New Terminal)
 2. Compile your program:
    ```bash
-   javac Lab8_YourFirstName_YourLastName.java
+   javac Lab9_YourFirstName_YourLastName.java
    ```
 3. Run your program:
    ```bash
-   java Lab8_YourFirstName_YourLastName
+   java Lab9_YourFirstName_YourLastName
    ```
 
-Replace `Lab8_YourFirstName_YourLastName.java` with your actual file name. If you are running the in-class exercise, use the corresponding file name instead.
+Replace `Lab9_YourFirstName_YourLastName.java` with your actual file name. If you are running the in-class exercise, use the corresponding file name instead.
 
 ---
 
-## Example Program Flow
-
-```
-Enter a processor speed (-1 to end): 100
-Enter a processor speed (-1 to end): 40
-Enter a processor speed (-1 to end): 76
-Enter a processor speed (-1 to end): -1
-The geometric mean of the processor speeds is 67.24
-```
-
----
-
-## Grading Criteria
-
-- **Comment summarizing the program** (5 points)
-- **Importing and declaring the Scanner class** (2 points)
-- **Appropriate variable declarations** (15 points total)
-- **The first request for the user's input** (3 points)
-- **Properly implementing the while loop** (45 points)
-- **The final calculation of the geometric mean** (20 points)
-- **The output of the program with the geometric mean formatted to two decimal places** (10 points)
-
-**Total: 100 points**
-
----
-
-💡 **Fun Tip:** Test your program with different sets of processor speeds to verify your geometric mean calculation is correct. You can use an online calculator to check your results! Don't forget to take a screenshot of terminal output and add to your directory on the left <-
+💡 **Fun Tip:** This program is a fun and different approach as it *DOES NOT* require input. Run it as many times as you desire to see different results each time! Don't forget to take a screenshot of terminal output and add to your directory on the left <-
 
 ---
 
@@ -146,6 +98,6 @@ After pushing your changes, visit your assignment repository on GitHub Classroom
 ### Step 3: Submit to Blackboard Assignment
 Once you have verified your submission on GitHub Classroom, copy the URL of your assignment repository and submit this GitHub repository link to Blackboard as confirmation that you are DONE.
 
-**Excellent work!** You've reached Lab 8, and this assignment introduces you to loop control with sentinel values and formatted output. Working with while loops and the `printf` method will help you understand how to process variable amounts of data and display results professionally. The geometric mean is used in many real-world applications like calculating average growth rates, investment returns, and benchmark performance. Remember to test your program with different numbers of processor speeds to ensure your loop and calculations work correctly!
+**Excellent work!** You've reached Lab 9, and this assignment introduces you to Monte Carlo simulations and the power of for loops for iterative processes. Working with random number generation and for loops will help you understand how to simulate real-world probabilistic events and analyze patterns in data. Monte Carlo simulations are used in many fields including finance, physics, engineering, and artificial intelligence to model uncertainty and make predictions. Remember to run your program multiple times to see how the percentages converge around the expected 16.67% for each die face!
 
 **Important:** Focus on completing the lab assignment. Do NOT edit or tamper with any test files, markdown files, or class files if they appear in your repository.
